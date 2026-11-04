@@ -50,11 +50,7 @@ class App:
 
     def set_plutonium_path(self) -> Self:
         print("Finding Plutonium path")
-        paths: list[Path] = []
-        if self._runtime_staging:
-            paths.append(Path(os.environ["localappdata"]) / "Plutonium-staging")
-        paths.append(Path.cwd())
-        paths.append(Path(os.environ["localappdata"]) / "Plutonium")
+        paths: list[Path] = Plutonium.candidate_roots(self._runtime_staging)
 
         for path in paths:
             self._plutonium.set_root(path)

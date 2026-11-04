@@ -3,7 +3,7 @@ from typing import Self, Optional
 from collections.abc import Iterator, Callable
 from Game import Game
 from helpers import file_io
-import binascii, hashlib
+import binascii, hashlib, os
 
 
 class Plutonium:
@@ -61,6 +61,20 @@ class Plutonium:
             "sha1": hashlib.sha1(file.read_bytes(), usedforsecurity=False).hexdigest(),
             "sha256": hashlib.sha256(file.read_bytes(), usedforsecurity=False).hexdigest(),
         }
+
+    @staticmethod
+    def candidate_roots(prefer_staging: bool = False) -> list[Path]:
+        """Auto-detect order: the first valid Plutonium directory wins."""
+        local = Path(os.environ["localappdata"])
+        paths = [
+            local / "Plutonium-oldstable",
+            local / "Plutonium",
+            local / "Plutonium-staging",
+            Path.cwd(),  # reporter placed inside a non-default install
+        ]
+        if prefer_staging:
+            paths.insert(0, paths.pop(2))
+        return paths
 
     @staticmethod
     def dir_iterator(path: Path, filter: Optional[Callable[[Path], bool]] = None) -> Iterator[Path]:

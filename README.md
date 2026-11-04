@@ -20,10 +20,12 @@ This program is meant to aid Plutonium support, it WILL NOT fix any issues on it
 
 1) Launch the program
 
-You can launch the program from any place on your PC, except for when your Plutonium installation is not in default path:
+You can launch the program from any place on your PC, except for when your Plutonium installation is not in default path. The reporter checks these folders in order and uses the first one it finds:
 
 ```
+C:\Users\<your username>\AppData\Local\Plutonium-oldstable
 C:\Users\<your username>\AppData\Local\Plutonium
+C:\Users\<your username>\AppData\Local\Plutonium-staging
 ```
 
 If you do not know what this is about, it most likely does not apply to you. But in case you've placed Plutonium in another place on your pc, you need to put the reporter the main Plutonium directory, otherwise it won't be able to locate the relevant files.

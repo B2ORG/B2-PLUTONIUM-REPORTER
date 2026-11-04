@@ -112,13 +112,7 @@ class Discovery:
 
 
 def candidate_paths(staging: bool) -> list[Path]:
-    """Same search order as App.set_plutonium_path."""
-    paths: list[Path] = []
-    if staging:
-        paths.append(Path(os.environ["localappdata"]) / "Plutonium-staging")
-    paths.append(Path.cwd())
-    paths.append(Path(os.environ["localappdata"]) / "Plutonium")
-    return paths
+    return Plutonium.candidate_roots(staging)
 
 
 def is_plutonium_dir(path: Path) -> bool:
