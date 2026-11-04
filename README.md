@@ -35,21 +35,15 @@ If you do not know what this is about, it most likely does not apply to you. But
 
 2) Select the crashdump file
 
-Once launched, the program will display info about detected Plutonium path, if the patch is found successfully, it's time to select the relevant crashdump file. The files are numbered and each contains the version of Plutonium (eg. r5202), game (eg. t6zm) and date of the crash. If your issue is related to a crash and you see the file that matches that event, select it by typing the correct number and pressing ENTER. If you have another issue or the crashdump from your crash isn't on the list, just press ENTER.
+Once launched, the program will display info about detected Plutonium path, if the patch is found successfully, it's time to select the relevant crashdump file. The files list the version of Plutonium (eg. r5202), game (eg. t6zm) and date of the crash. If your issue is related to a crash and you see the file that matches that event, select it. If you have another issue or the crashdump from your crash isn't on the list, just press `My crash isn't here`.
 
 3) Game selection
 
-This is only a step if the crashdump file has not been selected. Simply choose which game the issue occured in by entering the correct number and pressing ENTER.
+This is only a step if the crashdump file has not been selected. Simply choose which game the issue occured in.
 
 4) Finalize
 
-The program will now collect all the necessary data. Once that's done, you'll see a message
-
-```
-Press ENTER to finish
-```
-
-At this point you can just press enter or close the program, the report file is now present in the same place as the reporter tool itself.
+The program will now collect all the necessary data. Once that's done, you'll see a summary.
 
 ## Typical questions
 
@@ -72,10 +66,6 @@ If the report includes a crashdump, it can indeed get quite beefy. From our expe
 - How can i reach Plutonium support
 
 The expected chain of events is someone who is helping you point you here in order to get and use the tool, but if for any reason it's the other way around, [Plutonium official Discord server](https://discord.gg/plutonium) is a good place to look for help.
-
-- Why no user interface
-
-To be frank, to save time. This tool works either way, and you don't need to do too much of interacting with it aside from telling it which crashdump/game to use.
 
 ## Build
 
