@@ -7,7 +7,7 @@
   },
   {
    "optionDest": "filenames",
-   "value": "C:/Users/Zi0/GitHub/B2-PLUTONIUM-REPORTER/main.py"
+   "value": "gui_main.py"
   },
   {
    "optionDest": "onefile",
@@ -15,11 +15,15 @@
   },
   {
    "optionDest": "console",
-   "value": true
+   "value": false
   },
   {
    "optionDest": "icon_file",
-   "value": "C:/Users/Zi0/GitHub/B2-PLUTONIUM-REPORTER/gear-fill.ico"
+   "value": "gear-fill.ico"
+  },
+  {
+   "optionDest": "datas",
+   "value": "gear-fill.ico;."
   },
   {
    "optionDest": "name",

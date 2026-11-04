@@ -26,6 +26,7 @@ class PowerSettings:
                 capture_output=True,
                 text=False,
                 check=True,
+                creationflags=subprocess.CREATE_NO_WINDOW,  # no console flash from the windowed build
             )
             stdout = proc.stdout if isinstance(proc.stdout, (bytes, bytearray)) else b""
             return self._decode_output(stdout)

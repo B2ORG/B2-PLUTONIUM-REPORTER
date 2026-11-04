@@ -77,7 +77,7 @@ To be frank, to save time. This tool works either way, and you don't need to do 
 
 ## Build
 
-Open `auto-py-to-exe`
+Open a terminal in the project root directory and run `auto-py-to-exe` from there (the paths in `export.json` are relative to the project root)
 
 Go to settings, press `Import Config From JSON File` and select `export.json` from the project root directory
 
