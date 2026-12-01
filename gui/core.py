@@ -119,6 +119,18 @@ def is_plutonium_dir(path: Path) -> bool:
     return Plutonium().set_root(path).is_valid_plutonium_directory()
 
 
+def find_installs(staging: bool = False) -> list[Path]:
+    """Every valid Plutonium folder among the candidates, in auto-detect order."""
+    found: list[Path] = []
+    seen: set[str] = set()
+    for p in candidate_paths(staging):
+        key = os.path.normcase(str(p.resolve()))
+        if key not in seen and is_plutonium_dir(p):
+            seen.add(key)
+            found.append(p)
+    return found
+
+
 def discover(root: Optional[Path] = None, staging: bool = False) -> Discovery:
     searched = [root] if root else candidate_paths(staging)
     found = next((p for p in searched if p and is_plutonium_dir(p)), None)

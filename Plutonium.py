@@ -52,7 +52,8 @@ class Plutonium:
             return str(path)
 
     def is_valid_plutonium_directory(self) -> bool:
-        return self.path_bin().exists() and self.path_games().exists() and self.path_launcher().exists() and self.path_storage().exists()
+        # No "launcher" check: oldstable has no launcher folder (its launcher lives in bin)
+        return self.path_bin().is_dir() and self.path_games().is_dir() and self.path_storage().is_dir()
 
     @file_io
     def get_hashes(self, file: Path) -> dict[str, str]:

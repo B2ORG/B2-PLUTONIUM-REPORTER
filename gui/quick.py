@@ -119,8 +119,26 @@ class Quick(tk.Tk):
         st.theme_use("clam")
         st.configure("Q.Horizontal.TProgressbar", troughcolor=CARD, background=ACCENT,
                      bordercolor=BG, lightcolor=ACCENT, darkcolor=ACCENT, thickness=8)
+        st.configure("Q.TCombobox", fieldbackground=CARD, background=CARD, foreground=TEXT,
+                     bordercolor=BORDER, lightcolor=CARD, darkcolor=CARD, arrowcolor=MUTED,
+                     insertcolor=TEXT, selectbackground=ACCENT, selectforeground="white", padding=(6, 6))
+        st.map("Q.TCombobox",
+               fieldbackground=[("readonly", CARD)],
+               background=[("active", CARD_HOVER), ("pressed", CARD_HOVER)],
+               bordercolor=[("focus", ACCENT)],
+               lightcolor=[("focus", ACCENT)],
+               darkcolor=[("focus", ACCENT)],
+               arrowcolor=[("active", TEXT)])
+        # The dropdown list is a plain Tk listbox, styled through the option database
+        self.option_add("*TCombobox*Listbox.background", CARD)
+        self.option_add("*TCombobox*Listbox.foreground", TEXT)
+        self.option_add("*TCombobox*Listbox.selectBackground", ACCENT)
+        self.option_add("*TCombobox*Listbox.selectForeground", "white")
+        self.option_add("*TCombobox*Listbox.font", F_BODY)
+        self.option_add("*TCombobox*Listbox.relief", "flat")
 
         self.events: "queue.Queue[tuple]" = queue.Queue()
+        self.installs = core.find_installs(core.staging_flag())
         self.disc = core.discover(staging=core.staging_flag())
         self.report_path: Optional[Path] = None
         self._applied_path = str(self.disc.root) if self.disc.root else ""
@@ -182,10 +200,11 @@ class Quick(tk.Tk):
                  anchor="w").pack(fill="x")
         row = tk.Frame(self.wrap, bg=BG)
         row.pack(fill="x", pady=(4, 0))
-        entry = tk.Entry(row, textvariable=self.path_text, font=F_BODY, bg=CARD, fg=TEXT,
-                         insertbackground=TEXT, relief="flat", highlightthickness=1,
-                         highlightbackground=BORDER, highlightcolor=ACCENT)
-        entry.pack(side="left", fill="x", expand=True, ipady=6, ipadx=6)
+        # Editable dropdown: lists every install found (auto-detect order), still accepts typed or pasted paths
+        entry = ttk.Combobox(row, textvariable=self.path_text, font=F_BODY, style="Q.TCombobox",
+                             values=[str(p) for p in self.installs])
+        entry.pack(side="left", fill="x", expand=True)
+        entry.bind("<<ComboboxSelected>>", lambda e: self._apply_path(force=True))
         entry.bind("<Return>", lambda e: self._apply_path(force=True))
         entry.bind("<KeyRelease>", lambda e: self._schedule_apply())
         button(row, "Browse...", self._browse).pack(side="left", padx=(8, 0))
@@ -194,6 +213,7 @@ class Quick(tk.Tk):
         self.path_status = tk.Label(status_row, font=F_SMALL, bg=BG, anchor="w", justify="left", wraplength=420)
         self.path_status.pack(side="left")
         link(status_row, "Auto-detect", self._autodetect).pack(side="right")
+        self.path_entry = entry
 
         tk.Label(self.wrap, text="What happened?", font=F_TITLE, fg=TEXT, bg=BG, anchor="w").pack(fill="x", pady=(22, 0))
         tk.Label(self.wrap, text="Pick the one that fits. You'll have a report file in under a minute.",
@@ -261,6 +281,8 @@ class Quick(tk.Tk):
             self._apply_path(force=True)
 
     def _autodetect(self):
+        self.installs = core.find_installs(core.staging_flag())
+        self.path_entry.configure(values=[str(p) for p in self.installs])
         self.disc = core.discover(staging=core.staging_flag())
         self._applied_path = str(self.disc.root) if self.disc.root else ""
         self.path_text.set(self._applied_path)
